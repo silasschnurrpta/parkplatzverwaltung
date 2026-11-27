@@ -1,0 +1,5 @@
+# `bun test` im Hauptordner meint die Tests des Backends, gegen eine eigene Datenbank.
+# Die Tests im Browser laufen mit `npm run e2e`.
+[test]
+root = "backend"
+preload = ["./backend/tests/setup.ts"]

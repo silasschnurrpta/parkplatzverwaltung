@@ -1,0 +1,82 @@
+/* ==========================================================================
+   PTA Corporate Identity — design tokens (scoped subset)
+   Only the subset actually used by this app is copied here — the full kit
+   also ships a slide-deck/stage-mode system that this Angular app does not use.
+   ========================================================================== */
+
+:root {
+  /* --- Brand palette ---------------------------------------------------- */
+  --ci-blue: #006fb9;
+  --ci-blue-dark: #004676;
+  --ci-blue-light: #9fd8ff;
+  --ci-yellow: #fddc35;
+  --ci-gray-text: #404040;
+  --ci-gray-mid: #787878;
+  --ci-gray: #afafaf;
+  --ci-gray-light: #e6e6e6;
+  --ci-white: #ffffff;
+
+  /* Semantic status — reserved for status meaning, never decoration. */
+  --ci-green: #00b070;
+  --ci-amber: #eab500;
+  --ci-red: #d91e18;
+  --ci-ink-positive: #007a4d;
+  --ci-ink-warning: #8a6d00;
+  --ci-ink-negative: #b7150f;
+
+  --ci-gray-tint-80: #fafafa;
+
+  /* --- Role tokens -------------------------------------------------------- */
+  --ci-text: var(--ci-gray-text);
+  --ci-text-muted: var(--ci-gray-mid);
+  --ci-text-invert: var(--ci-white);
+  --ci-accent: var(--ci-blue);
+  --ci-accent-strong: var(--ci-blue-dark);
+  --ci-link: var(--ci-blue);
+
+  --ci-surface: var(--ci-white);
+  --ci-surface-alt: var(--ci-gray-tint-80);
+  --ci-surface-soft: #f1f7fc;
+  --ci-surface-dark: var(--ci-blue-dark);
+  --ci-border: var(--ci-gray-light);
+  --ci-border-strong: var(--ci-gray);
+
+  /* --- Typography ---------------------------------------------------------
+     Segoe UI is a Microsoft font and is not web-licensable: name it, never
+     ship or @import it. The stack degrades to the platform UI face. */
+  --ci-font-heading: "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  --ci-font-body: "Segoe UI Light", "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+
+  --ci-weight-body: 300;
+  --ci-weight-heading: 400;
+  --ci-weight-bold: 700;
+
+  /* --- Spacing / shape --------------------------------------------------- */
+  --ci-space-1: 0.25rem;
+  --ci-space-2: 0.5rem;
+  --ci-space-3: 0.75rem;
+  --ci-space-4: 1rem;
+  --ci-space-5: 1.5rem;
+  --ci-space-6: 2rem;
+
+  --ci-radius: 0;              /* corporate chrome is square — no rounded corners */
+  --ci-rule: 1px solid var(--ci-border);
+
+  --ci-logo-size: 6rem;
+
+  /* --- Data visualisation -------------------------------------------------
+     Categorical: the corporate CHART_COLORS order. Use in sequence, never
+     cycled and never reordered. */
+  --ci-chart-1: #006fb9;
+  --ci-chart-2: #004676;
+  --ci-chart-3: #9fd8ff;
+  --ci-chart-4: #787878;
+  --ci-chart-5: #afafaf;
+  --ci-chart-6: #e6e6e6;
+
+  --ci-chart-surface: var(--ci-white);
+  --ci-chart-axis: #afafaf;
+  --ci-chart-grid: #e6e6e6;
+
+  color-scheme: light;
+}

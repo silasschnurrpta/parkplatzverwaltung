@@ -1,0 +1,195 @@
+/* ==========================================================================
+   PTA Corporate Identity — reusable components (scoped subset)
+   Requires pta-ci-tokens.css. Only the pieces this app actually needs are
+   copied here: table, KPI tile, chart helpers, meter, legend, logo, and a
+   minimal button base. The slide-deck / stage-mode / progressive-steps
+   machinery from the source kit is deliberately NOT included.
+   ========================================================================== */
+
+/* --- Buttons (square, primary colour, bold heading font) ---------------- */
+
+.ci-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4em;
+  font-family: var(--ci-font-heading);
+  font-weight: var(--ci-weight-bold);
+  font-size: 1em;
+  line-height: 1;
+  background: var(--ci-accent);
+  color: var(--ci-text-invert);
+  border: none;
+  border-radius: var(--ci-radius);
+  padding: 0.65em 1.4em;
+  cursor: pointer;
+  transition: background-color 120ms ease;
+}
+
+.ci-btn:hover:not(:disabled) {
+  background: var(--ci-accent-strong);
+}
+
+.ci-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* --- Table ---------------------------------------------------------------- */
+
+.ci-table {
+  inline-size: 100%;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+  background: var(--ci-surface);
+}
+
+.ci-table th {
+  font-family: var(--ci-font-heading);
+  font-weight: var(--ci-weight-bold);
+  text-align: start;
+  color: var(--ci-text-invert);
+  background: var(--ci-accent-strong);
+  padding: var(--ci-space-2) var(--ci-space-3);
+}
+
+.ci-table td {
+  padding: var(--ci-space-2) var(--ci-space-3);
+  border-block-end: var(--ci-rule);
+  vertical-align: top;
+}
+
+.ci-table tbody tr:nth-child(even) {
+  background: var(--ci-surface-alt);
+}
+
+.ci-table .ci-num {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+
+.ci-scroll-x {
+  overflow-x: auto;
+}
+
+/* --- KPI tile --------------------------------------------------------------- */
+
+.ci-kpi-row {
+  display: grid;
+  gap: var(--ci-space-4);
+  grid-template-columns: repeat(auto-fit, minmax(min(11rem, 100%), 1fr));
+}
+
+.ci-kpi {
+  border-block-start: 3px solid var(--ci-accent);
+  padding-block-start: var(--ci-space-3);
+}
+
+.ci-kpi__value {
+  font-family: var(--ci-font-heading);
+  font-size: clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem);
+  line-height: 1.05;
+  color: var(--ci-accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.ci-kpi__label {
+  font-size: 0.8125rem;
+  color: var(--ci-text-muted);
+  margin-block-start: var(--ci-space-1);
+}
+
+/* --- Inline-SVG chart helpers ---------------------------------------------- */
+
+.ci-chart {
+  inline-size: 100%;
+  max-inline-size: 46rem;
+  block-size: auto;
+  font-family: var(--ci-font-body);
+  overflow: visible;
+}
+
+.ci-chart text {
+  font-size: 11px;
+  font-weight: var(--ci-weight-heading);
+  fill: var(--ci-text-muted);
+}
+
+.ci-chart .ci-chart__axis {
+  stroke: var(--ci-chart-axis);
+  stroke-width: 1;
+  fill: none;
+}
+
+.ci-chart .ci-chart__bar {
+  rx: 3;
+  stroke: none;
+}
+
+.ci-chart .ci-chart__label {
+  font-family: var(--ci-font-heading);
+  font-size: 11px;
+  fill: var(--ci-text);
+}
+
+/* Corporate series order — apply .ci-s1 … .ci-s6 in sequence. */
+.ci-s1 { fill: var(--ci-chart-1); stroke: var(--ci-chart-1); }
+.ci-s2 { fill: var(--ci-chart-2); stroke: var(--ci-chart-2); }
+.ci-s3 { fill: var(--ci-chart-3); stroke: var(--ci-chart-3); }
+.ci-s4 { fill: var(--ci-chart-4); stroke: var(--ci-chart-4); }
+.ci-s5 { fill: var(--ci-chart-5); stroke: var(--ci-chart-5); }
+.ci-s6 { fill: var(--ci-chart-6); stroke: var(--ci-chart-6); }
+
+/* --- Meter (lightweight magnitude bar, no SVG) ------------------------------ */
+
+.ci-meter {
+  background: var(--ci-gray-light);
+  block-size: 0.75rem;
+}
+
+.ci-meter__fill {
+  block-size: 100%;
+  background: var(--ci-chart-1);
+  inline-size: var(--ci-value, 0%);
+}
+
+/* --- Legend ----------------------------------------------------------------- */
+
+.ci-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ci-space-2) var(--ci-space-4);
+  list-style: none;
+  margin: var(--ci-space-3) 0 0;
+  padding: 0;
+  font-size: 0.8125rem;
+}
+
+.ci-legend > li {
+  display: flex;
+  align-items: center;
+  gap: 0.45em;
+}
+
+.ci-legend__swatch {
+  inline-size: 0.75em;
+  block-size: 0.75em;
+  flex: none;
+  background: var(--ci-chart-1);
+}
+
+/* --- Logo --------------------------------------------------------------------
+   The logo SVG uses fill="currentColor": set colour via `color`, not a
+   variant file. */
+
+.ci-logo {
+  display: block;
+  inline-size: var(--ci-logo-size);
+  block-size: auto;
+  color: var(--ci-accent);
+  flex: none;
+}
+
+.ci-logo--invert {
+  color: var(--ci-text-invert);
+}

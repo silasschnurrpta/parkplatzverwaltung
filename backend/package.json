@@ -1,0 +1,11 @@
+{
+  "name": "stellplatzverwaltung-backend",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "seed": "bun run seed.ts",
+    "start": "bun run src/server.ts",
+    "test": "bun test"
+  }
+}
