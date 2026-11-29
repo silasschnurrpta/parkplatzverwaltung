@@ -55,6 +55,10 @@ Playwright startet die Anwendung dafür selbst, auf Port 3100 und mit einer leer
 
 Alle Tests eines Laufs teilen sich diese Datenbank: Was ein Test bucht, findet der nächste vor. Gib deshalb jedem Test einen eigenen Tag oder einen eigenen Platz.
 
+## Das Backend ändern
+
+Die Anwendung liest den Code unter `backend/` nur beim Start. Nach einer Änderung dort beendest du sie und startest sie neu: `bun run start`. Die Tests brauchen das nicht, sie starten die Anwendung jedes Mal selbst.
+
 ## Die Oberfläche ändern
 
 Die gebaute Oberfläche liegt in `frontend/dist`, das Backend liefert sie aus. Nach einer Änderung unter `frontend/src` baust du sie neu. Einmalig einrichten, das lädt rund 300 Pakete:
@@ -69,11 +73,13 @@ Danach, nach jeder Änderung:
 bun run ui:build
 ```
 
-Die Anwendung liefert die neue Fassung beim nächsten Laden der Seite aus.
+Die Anwendung liefert die neue Fassung beim nächsten Laden der Seite aus. Auch die Tests im Browser laufen gegen die gebaute Fassung: Ohne `bun run ui:build` prüfen sie die alte Oberfläche.
 
 ## Daten zurücksetzen
 
 Die Anwendung beenden, die Datei `backend/data.sqlite` löschen und neu starten.
+
+Das brauchst du auch, wenn eine Änderung die Tabellen der Datenbank ändert. Die Tests laufen mit einer frischen Datenbank und bestehen. Die laufende Anwendung arbeitet noch mit der alten Datei und meldet einen Fehler.
 
 ## Aufbau
 

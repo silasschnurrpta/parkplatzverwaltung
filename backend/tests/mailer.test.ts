@@ -1,4 +1,4 @@
-import { test, expect } from "bun:test";
+import { test, expect, spyOn } from "bun:test";
 import {
   buildConfirmationEmail,
   sendReservationConfirmation,
@@ -35,11 +35,14 @@ test("sendReservationConfirmation does not throw on network failure", async () =
   global.fetch = () => {
     throw new Error("network down");
   };
+  // Der Fehler ist erwartet. Seine Meldung gehoert nicht in die Ausgabe des Testlaufs.
+  const log = spyOn(console, "error").mockImplementation(() => {});
 
   await expect(
     sendReservationConfirmation("user@example.org", "Max", "P05", "2026-09-10")
   ).resolves.toBeUndefined();
 
+  log.mockRestore();
   global.fetch = originalFetch;
   if (original) process.env.RESEND_API_KEY = original;
   else delete process.env.RESEND_API_KEY;
@@ -71,10 +74,13 @@ test("sendWelcomeEmail returns false (not throw) on network failure", async () =
   global.fetch = () => {
     throw new Error("network down");
   };
+  // Der Fehler ist erwartet. Seine Meldung gehoert nicht in die Ausgabe des Testlaufs.
+  const log = spyOn(console, "error").mockImplementation(() => {});
 
   const sent = await sendWelcomeEmail("newuser@example.org", "Neu Angelegt", "pw");
   expect(sent).toBe(false);
 
+  log.mockRestore();
   global.fetch = originalFetch;
   if (original) process.env.RESEND_API_KEY = original;
   else delete process.env.RESEND_API_KEY;

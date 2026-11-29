@@ -51,7 +51,7 @@ async function ui(req: Request): Promise<Response> {
   const index = Bun.file(`${UI_DIR}/index.html`);
   if (await index.exists()) return new Response(index);
   return new Response(
-    "Die Oberflaeche ist nicht gebaut. Im Ordner frontend: npm install, dann npm run build.",
+    "Die Oberflaeche ist nicht gebaut. Im Hauptordner: bun run ui:install, dann bun run ui:build.",
     { status: 503, headers: { "Content-Type": "text/plain; charset=utf-8" } }
   );
 }
